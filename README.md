@@ -22,6 +22,12 @@ chmod +x initialize.sh
 ```
 `initialize.sh` adds your user to the `input` group, grants temporary access to `/dev/input/event*`, and builds the executable. Log out and back in after setup so the group change applies to your session.
 The Linux build reads profiles from `profiles/` or `ahegao/toplayvoice/profiles/`, listens to `/dev/input/event*`, and plays sounds with `paplay`, `pw-play`, or `aplay`.
+
+To create a Linux release archive, run:
+```sh
+make release
+```
+This creates `release.tar.gz` with the executable, setup/build files, profiles, and profile editor under a `release/` directory.
 ## Acknowledgements
 This project uses the nlohmann/json liblary by Niels Lohmann.  
 Special thanks to the contributors of the project.  
