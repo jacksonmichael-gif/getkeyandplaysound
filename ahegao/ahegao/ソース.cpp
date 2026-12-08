@@ -1,3 +1,4 @@
+#ifdef __windows__
 #include <windows.h>
 #include <direct.h>
 #include <iostream>
@@ -25,7 +26,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
             if (!done) {
                 if (raw->header.dwType == RIM_TYPEKEYBOARD) {
                     devicehandle = raw->header.hDevice;
-					printf("ìoò^ÇµÇ‹ÇµÇΩ\ndevicehandle: %p\n", devicehandle);//àÍçsÇ…printf()ÇÕàÍÇ¬!<-asêÊê∂
+					printf("ÔøΩoÔøΩ^ÔøΩÔøΩÔøΩ‹ÇÔøΩÔøΩÔøΩ\ndevicehandle: %p\n", devicehandle);//ÔøΩÔøΩsÔøΩÔøΩprintf()ÔøΩÕàÔøΩÔøΩ!<-asÔøΩÊê∂
                     done = true;
                 }
             }
@@ -36,19 +37,19 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
                         if (!raw->data.keyboard.Flags) {
                             std::cout << "device: " << raw->header.hDevice << std::endl;
                             std::cout << "KeyCode: " << keycode << std::endl;
-                            //it->second->SetVolume(DSBVOLUME_MAX); // ç≈ëÂâπó (Ç¢ÇΩÇ∏ÇÁóp)
-                            it->second->SetCurrentPosition(0); // êÊì™Ç©ÇÁçƒê∂
+                            //it->second->SetVolume(DSBVOLUME_MAX); // ÔøΩ≈ëÂâπÔøΩÔøΩ(ÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩp)
+                            it->second->SetCurrentPosition(0); // ÔøΩÊì™ÔøΩÔøΩÔøΩÔøΩƒêÔøΩ
                             auto ds = it->second->Play(0, 0, 0);
                             DWORD status;
                             it->second->GetStatus(&status);
                             if (FAILED(ds)) {
-                                std::cerr << "ÉTÉEÉìÉhÇÃçƒê∂Ç…é∏îsÇµÇ‹ÇµÇΩ: HRESULT=" << std::hex << ds << std::endl;
+                                std::cerr << "ÔøΩTÔøΩEÔøΩÔøΩÔøΩhÔøΩÃçƒêÔøΩÔøΩ…éÔøΩÔøΩsÔøΩÔøΩÔøΩ‹ÇÔøΩÔøΩÔøΩ: HRESULT=" << std::hex << ds << std::endl;
                             }
-                            //std::cout << "PlayingSound: " << voicepath_json[(std::string)codetokey_json[keycode]] << std::endl;//<=Ç±ÇÍÇÕìÆçÏÇ™íxÇ≠ÉeÉXÉgópìrÇ≈ÇÃÇ›óLå¯âª
+                            //std::cout << "PlayingSound: " << voicepath_json[(std::string)codetokey_json[keycode]] << std::endl;//<=ÔøΩÔøΩÔøΩÔøΩÕìÔøΩÔøΩÏÇ™ÔøΩxÔøΩÔøΩÔøΩeÔøΩXÔøΩgÔøΩpÔøΩrÔøΩ≈ÇÃÇ›óLÔøΩÔøΩÔøΩÔøΩ
                         }
                     }
                     else {
-						std::cout << "ìoò^Ç≥ÇÍÇƒÇ¢Ç»Ç¢ÉLÅ[Ç≈Ç∑ÅAóLå¯Ç…ÇµÇΩÇ¢èÍçáÇÕjsonÉtÉ@ÉCÉãÇ…èëÇ´â¡Ç¶ÇƒÇ≠ÇæÇ≥Ç¢:ÉLÅ[ÉRÅ[Éh" << raw->data.keyboard.VKey << std::endl;
+						std::cout << "ÔøΩoÔøΩ^ÔøΩÔøΩÔøΩÔøΩƒÇÔøΩÔøΩ»ÇÔøΩÔøΩLÔøΩ[ÔøΩ≈ÇÔøΩÔøΩAÔøΩLÔøΩÔøΩÔøΩ…ÇÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÍçáÔøΩÔøΩjsonÔøΩtÔøΩ@ÔøΩCÔøΩÔøΩÔøΩ…èÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩƒÇÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩ:ÔøΩLÔøΩ[ÔøΩRÔøΩ[ÔøΩh" << raw->data.keyboard.VKey << std::endl;
                     }
             }
         }
@@ -64,7 +65,7 @@ bool InitDirectSound(HWND hwnd) {
 LPDIRECTSOUNDBUFFER8 LoadWAVToBuffer(const std::string& filename) {
     std::ifstream file(filename, std::ios::binary);
     if (!file) {
-        std::cerr << "ÉtÉ@ÉCÉãÇ™äJÇØÇ‹ÇπÇÒ: " << filename << std::endl;
+        std::cerr << "ÔøΩtÔøΩ@ÔøΩCÔøΩÔøΩÔøΩÔøΩÔøΩJÔøΩÔøΩÔøΩ‹ÇÔøΩÔøΩÔøΩ: " << filename << std::endl;
         return nullptr;
     }
 
@@ -75,7 +76,7 @@ LPDIRECTSOUNDBUFFER8 LoadWAVToBuffer(const std::string& filename) {
     chunkId[4] = '\0'; format[4] = '\0';
 
     if (strcmp(chunkId, "RIFF") != 0 || strcmp(format, "WAVE") != 0) {
-        std::cerr << "RIFF/WAVE ÉwÉbÉ_Ç™ïsê≥Ç≈Ç∑" << std::endl;
+        std::cerr << "RIFF/WAVE ÔøΩwÔøΩbÔøΩ_ÔøΩÔøΩÔøΩsÔøΩÔøΩÔøΩ≈ÇÔøΩ" << std::endl;
         return nullptr;
     }
 
@@ -104,7 +105,7 @@ LPDIRECTSOUNDBUFFER8 LoadWAVToBuffer(const std::string& filename) {
     }
 
     if (!audioData || dataSize == 0) {
-        std::cerr << "data É`ÉÉÉìÉNÇ™å©Ç¬Ç©ÇÁÇ»Ç¢Ç©ÅAÉTÉCÉYÇ™ 0 Ç≈Ç∑" << std::endl;
+        std::cerr << "data ÔøΩ`ÔøΩÔøΩÔøΩÔøΩÔøΩNÔøΩÔøΩÔøΩÔøΩÔøΩ¬ÇÔøΩÔøΩÔøΩ»ÇÔøΩÔøΩÔøΩÔøΩAÔøΩTÔøΩCÔøΩYÔøΩÔøΩ 0 ÔøΩ≈ÇÔøΩ" << std::endl;
         return nullptr;
     }
 
@@ -116,7 +117,7 @@ LPDIRECTSOUNDBUFFER8 LoadWAVToBuffer(const std::string& filename) {
 
     LPDIRECTSOUNDBUFFER pBuffer = nullptr;
     if (FAILED(g_pDS->CreateSoundBuffer(&dsbd, &pBuffer, NULL))) {
-        std::cerr << "CreateSoundBuffer Ç…é∏îsÇµÇ‹ÇµÇΩ" << std::endl;
+        std::cerr << "CreateSoundBuffer ÔøΩ…éÔøΩÔøΩsÔøΩÔøΩÔøΩ‹ÇÔøΩÔøΩÔøΩ" << std::endl;
         delete[] audioData;
         return nullptr;
     }
@@ -127,7 +128,7 @@ LPDIRECTSOUNDBUFFER8 LoadWAVToBuffer(const std::string& filename) {
         pBuffer->Unlock(ptr1, size1, NULL, 0);
     }
     else {
-        std::cerr << "ÉoÉbÉtÉ@ÇÃÉçÉbÉNÇ…é∏îsÇµÇ‹ÇµÇΩ" << std::endl;
+        std::cerr << "ÔøΩoÔøΩbÔøΩtÔøΩ@ÔøΩÃÉÔøΩÔøΩbÔøΩNÔøΩ…éÔøΩÔøΩsÔøΩÔøΩÔøΩ‹ÇÔøΩÔøΩÔøΩ" << std::endl;
         pBuffer->Release();
         delete[] audioData;
         return nullptr;
@@ -135,42 +136,42 @@ LPDIRECTSOUNDBUFFER8 LoadWAVToBuffer(const std::string& filename) {
 
     delete[] audioData;
 
-    // IDirectSoundBuffer8 Ç…ÉAÉbÉvÉOÉåÅ[Éh
+    // IDirectSoundBuffer8 ÔøΩ…ÉAÔøΩbÔøΩvÔøΩOÔøΩÔøΩÔøΩ[ÔøΩh
     LPDIRECTSOUNDBUFFER8 pBuffer8 = nullptr;
     if (SUCCEEDED(pBuffer->QueryInterface(IID_IDirectSoundBuffer8, (void**)&pBuffer8))) {
         pBuffer->Release();
         return pBuffer8;
     }
     else {
-        std::cerr << "IDirectSoundBuffer8 Ç÷ÇÃÉLÉÉÉXÉgÇ…é∏îsÇµÇ‹ÇµÇΩ" << std::endl;
+        std::cerr << "IDirectSoundBuffer8 ÔøΩ÷ÇÃÉLÔøΩÔøΩÔøΩXÔøΩgÔøΩ…éÔøΩÔøΩsÔøΩÔøΩÔøΩ‹ÇÔøΩÔøΩÔøΩ" << std::endl;
         pBuffer->Release();
         return nullptr;
     }
 }
 
 int main() {
-    std::cout << "èâä˙ê›íËíÜ" << std::endl;
-    // ÉEÉBÉìÉhÉEÉNÉâÉXìoò^
+    std::cout << "ÔøΩÔøΩÔøΩÔøΩÔøΩ›íËíÜ" << std::endl;
+    // ÔøΩEÔøΩBÔøΩÔøΩÔøΩhÔøΩEÔøΩNÔøΩÔøΩÔøΩXÔøΩoÔøΩ^
     WNDCLASS wc = { 0 };
     wc.lpfnWndProc = WndProc;
     wc.hInstance = GetModuleHandle(NULL);
     wc.lpszClassName = L"RawInputClass";
     RegisterClass(&wc);
 
-    // îÒï\é¶ÉEÉBÉìÉhÉEçÏê¨
+    // ÔøΩÔøΩ\ÔøΩÔøΩÔøΩEÔøΩBÔøΩÔøΩÔøΩhÔøΩEÔøΩÏê¨
     HWND hwnd = CreateWindowEx(0, L"RawInputClass", L"RawInputWindow", 0,
         0, 0, 0, 0, HWND_MESSAGE, NULL, wc.hInstance, NULL);
 
-    // DirectSoundèâä˙âª
+    // DirectSoundÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩ
     InitDirectSound(hwnd);
     if (!InitDirectSound(hwnd)) {
-        std::cerr << "DirectSoundÇÃèâä˙âªÇ…é∏îsÇµÇ‹ÇµÇΩ" << std::endl;
+        std::cerr << "DirectSoundÔøΩÃèÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩ…éÔøΩÔøΩsÔøΩÔøΩÔøΩ‹ÇÔøΩÔøΩÔøΩ" << std::endl;
         return -1;
     }
     std::string profiles;
     nlohmann::json profilesjson;
     bool isdefault = false;
-    printf("ÉfÉtÉHÉãÉgÇÃÉvÉçÉtÉ@ÉCÉãÇégópÇµÇ‹Ç∑Ç©ÅHy->1/n->0\n");
+    printf("ÔøΩfÔøΩtÔøΩHÔøΩÔøΩÔøΩgÔøΩÃÉvÔøΩÔøΩÔøΩtÔøΩ@ÔøΩCÔøΩÔøΩÔøΩÔøΩÔøΩgÔøΩpÔøΩÔøΩÔøΩ‹ÇÔøΩÔøΩÔøΩÔøΩHy->1/n->0\n");
     std::cin >> isdefault;
     if (isdefault) {
         profiles = "defaultprofile";
@@ -178,57 +179,57 @@ int main() {
         std::ifstream profile_json(profilepath);
 
         if (!profile_json.is_open()) {
-            std::cerr << "ÉfÉtÉHÉãÉgÉvÉçÉtÉ@ÉCÉãÇäJÇØÇ‹ÇπÇÒ: " << profilepath << std::endl;
+            std::cerr << "ÔøΩfÔøΩtÔøΩHÔøΩÔøΩÔøΩgÔøΩvÔøΩÔøΩÔøΩtÔøΩ@ÔøΩCÔøΩÔøΩÔøΩÔøΩÔøΩJÔøΩÔøΩÔøΩ‹ÇÔøΩÔøΩÔøΩ: " << profilepath << std::endl;
         }
 
         try {
             profilesjson = nlohmann::json::parse(profile_json);
         }
         catch (nlohmann::json::parse_error& e) {
-            std::cerr << "ÉfÉtÉHÉãÉgÉvÉçÉtÉ@ÉCÉãÇÃJSONÉpÅ[ÉXÉGÉâÅ[: " << e.what() << std::endl;
+            std::cerr << "ÔøΩfÔøΩtÔøΩHÔøΩÔøΩÔøΩgÔøΩvÔøΩÔøΩÔøΩtÔøΩ@ÔøΩCÔøΩÔøΩÔøΩÔøΩJSONÔøΩpÔøΩ[ÔøΩXÔøΩGÔøΩÔøΩÔøΩ[: " << e.what() << std::endl;
         }
     }
     while (!isdefault) {
-        std::cout << "Ç«ÇÃÉvÉçÉtÉ@ÉCÉãÇégópÇµÇ‹Ç∑Ç©ÅH" << std::endl;
+        std::cout << "ÔøΩ«ÇÃÉvÔøΩÔøΩÔøΩtÔøΩ@ÔøΩCÔøΩÔøΩÔøΩÔøΩÔøΩgÔøΩpÔøΩÔøΩÔøΩ‹ÇÔøΩÔøΩÔøΩÔøΩH" << std::endl;
         std::cin >> profiles;
 
         std::string profilepath = "./profiles/" + profiles + "/path.json";
         std::ifstream profile_json(profilepath);
 
         if (!profile_json.is_open()) {
-            std::cerr << "ÉtÉ@ÉCÉãÇäJÇØÇ‹ÇπÇÒ: " << profilepath << std::endl;
-            continue; // çƒì¸óÕÇ÷
+            std::cerr << "ÔøΩtÔøΩ@ÔøΩCÔøΩÔøΩÔøΩÔøΩÔøΩJÔøΩÔøΩÔøΩ‹ÇÔøΩÔøΩÔøΩ: " << profilepath << std::endl;
+            continue; // ÔøΩƒìÔøΩÔøΩÕÇÔøΩ
         }
 
         try {
             profilesjson = nlohmann::json::parse(profile_json);
-            break; // ê¨å˜ÇµÇΩÇÁÉãÅ[ÉvÇî≤ÇØÇÈ
+            break; // ÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÁÉãÔøΩ[ÔøΩvÔøΩî≤ÇÔøΩÔøΩÔøΩ
         }
         catch (nlohmann::json::parse_error& e) {
-            std::cerr << "JSONÉpÅ[ÉXÉGÉâÅ[: " << e.what() << std::endl;
-            continue; // çƒì¸óÕÇ÷
+            std::cerr << "JSONÔøΩpÔøΩ[ÔøΩXÔøΩGÔøΩÔøΩÔøΩ[: " << e.what() << std::endl;
+            continue; // ÔøΩƒìÔøΩÔøΩÕÇÔøΩ
         }
     }
 
-    // profilesjson ÇégÇ¡ÇΩèàóùÇ÷êiÇﬁ
+    // profilesjson ÔøΩÔøΩÔøΩgÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩ÷êiÔøΩÔøΩ
     for (const auto& item : profilesjson.items()) {
         std::cout << "profilesitems" << std::endl;
         std::string keycode = item.key();
         std::string profilewavspath =item.value();
         profilewavspath = "./profiles/" + profilewavspath;
-        std::cout << "ìoò^: " << keycode << " Å® " << profilewavspath << std::endl;
+        std::cout << "ÔøΩoÔøΩ^: " << keycode << " ÔøΩÔøΩ " << profilewavspath << std::endl;
 
         LPDIRECTSOUNDBUFFER buffer = LoadWAVToBuffer(profilewavspath);
         if (buffer) {
             keyToBuffer[keycode] = buffer;
-            std::cout << "ÉoÉbÉtÉ@ìoò^ê¨å˜: " << keycode << std::endl;
+            std::cout << "ÔøΩoÔøΩbÔøΩtÔøΩ@ÔøΩoÔøΩ^ÔøΩÔøΩÔøΩÔøΩ: " << keycode << std::endl;
         }
         else {
-            std::cerr << "ÉoÉbÉtÉ@çÏê¨é∏îs: " << profilewavspath << std::endl;
+            std::cerr << "ÔøΩoÔøΩbÔøΩtÔøΩ@ÔøΩÏê¨ÔøΩÔøΩÔøΩs: " << profilewavspath << std::endl;
         }
     }
-    std::cout << "ì¸óÕÇ∑ÇÈÉfÉoÉCÉXÇìoò^ÇµÇƒÇ≠ÇæÇ≥Ç¢" << std::endl;
-    // RawInputÉfÉoÉCÉXìoò^
+    std::cout << "ÔøΩÔøΩÔøΩÕÇÔøΩÔøΩÔøΩfÔøΩoÔøΩCÔøΩXÔøΩÔøΩoÔøΩ^ÔøΩÔøΩÔøΩƒÇÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩ" << std::endl;
+    // RawInputÔøΩfÔøΩoÔøΩCÔøΩXÔøΩoÔøΩ^
     RAWINPUTDEVICE rid;
     rid.usUsagePage = 0x01; // Generic desktop controls
     rid.usUsage = 0x06;     // Keyboard
@@ -237,15 +238,19 @@ int main() {
     RegisterRawInputDevices(&rid, 1, sizeof(rid));
 
 
-    // ÉÅÉbÉZÅ[ÉWÉãÅ[Év
+    // ÔøΩÔøΩÔøΩbÔøΩZÔøΩ[ÔøΩWÔøΩÔøΩÔøΩ[ÔøΩv
     while (true) {
         MSG msg;
         while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
             TranslateMessage(&msg);
             DispatchMessage(&msg);
         }
-        // ëºÇÃèàóùÇ™Ç†ÇÍÇŒÇ±Ç±Ç…ì¸ÇÍÇÈ
+        // ÔøΩÔøΩÔøΩÃèÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩŒÇÔøΩÔøΩÔøΩÔøΩ…ìÔøΩÔøΩÔøΩÔøΩ
     }
 
     return 0;
 }
+#endif
+#ifdef __linux__
+
+#endif
