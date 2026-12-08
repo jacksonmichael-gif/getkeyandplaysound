@@ -12,12 +12,7 @@ If you want to add a new profile, you can make a new profile as zipped file with
 Please open "makeprofile.html" on chromium browser and double click key and select a wav format file, this file will  be registered in this key.
 Give the profile a name and save it as a .zip file.
 Unzip the saved zip file to "profiles".
-## for developper
-It makes in visualstudio2022 comunity, and it is no portable because it uses winapi.  
-A part of this code "loadWavtoBuffer" writed by AI, so I don't understud this code.If you understud this and think of something better way or how to port to other operating systems, please send a pull request.  
-This solution"s debagging working dhirectory is in ahegao.exe, please move the containts in "toplayvoice" to "ahegao/x64/debug" when debagging.  
-"makeprofile.html" wrote in HTML and JavaScript.  
-considering implementing a profile transfer feature.
+
 ## Linux
 Run the setup script:
 ```sh
