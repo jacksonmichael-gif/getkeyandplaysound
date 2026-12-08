@@ -18,6 +18,15 @@ A part of this code "loadWavtoBuffer" writed by AI, so I don't understud this co
 This solution"s debagging working dhirectory is in ahegao.exe, please move the containts in "toplayvoice" to "ahegao/x64/debug" when debagging.  
 "makeprofile.html" wrote in HTML and JavaScript.  
 considering implementing a profile transfer feature.
+## Linux
+Run the setup script:
+```sh
+chmod +x initialize.sh
+./initialize.sh
+./ahegao-linux
+```
+`initialize.sh` adds your user to the `input` group, grants temporary access to `/dev/input/event*`, and builds the executable. Log out and back in after setup so the group change applies to your session.
+The Linux build reads profiles from `profiles/` or `ahegao/toplayvoice/profiles/`, listens to `/dev/input/event*`, and plays sounds with `paplay`, `pw-play`, or `aplay`.
 ## Acknowledgements
 This project uses the nlohmann/json liblary by Niels Lohmann.  
 Special thanks to the contributors of the project.  
